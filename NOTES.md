@@ -363,3 +363,8 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - PR #1 : brouillon ouvert, tête `400e234b693a8573a936e9b33f77c53120a952d6`, base `54b3a729d25e8766c5b855bf67482cc1ebd915ad`. API GitHub : `mergeable=false` ; cause exacte à diagnostiquer sans fusion ni rebase automatique. Aucun run déclenché par PR retourné pour cette tête (API limitée aux runs PR).
 - Supabase cible : SELECT agrégé confirmé, 24 tables publiques et 24 RLS activées. Ne prouve pas l'isolation JWT.
 - NO-GO : Auth réelle, JWT, métier, delta source/cible et rollback non vérifiés ; Cloudflare accessible par connecteur mais Worker/Preview non inspectés ce jour. Six sous-agents non exécutés ; cinq revues complètes non vérifiées. Aucun SQL appliqué, aucune production modifiée.
+
+
+## Contrôle P0 du 28 novembre 2026
+- Vérification statique : workspace.functions.ts sélectionne context.supabase (JWT/RLS) pour ensureWorkspace si la clé admin manque ; workspace.server.ts interdit alors le provisioning. client.server.ts initialise le client privilégié paresseusement via Proxy. Un compte déjà provisionné peut donc théoriquement charger son espace sans clé admin ; ce parcours reste NON TESTÉ en conditions réelles. createEstimation utilise toujours supabaseAdmin.
+- PR #1 : mergeable=false, tête 6a364e0 ; aucun run PR retourné pour cette tête (API limitée). Auth réelle, JWT, métier, delta et rollback NON VÉRIFIÉS ; NO-GO. Aucun correctif applicatif justifié par cette inspection seule.

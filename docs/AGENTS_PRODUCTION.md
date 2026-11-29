@@ -114,3 +114,8 @@ La temporisation du smoke HTTP corrige une condition de concurrence possible ; e
 ## Contrôle P0 du 28 novembre 2026
 - Vérification statique : workspace.functions.ts sélectionne context.supabase (JWT/RLS) pour ensureWorkspace si la clé admin manque ; workspace.server.ts interdit alors le provisioning. client.server.ts initialise le client privilégié paresseusement via Proxy. Un compte déjà provisionné peut donc théoriquement charger son espace sans clé admin ; ce parcours reste NON TESTÉ en conditions réelles. createEstimation utilise toujours supabaseAdmin.
 - PR #1 : mergeable=false, tête 6a364e0 ; aucun run PR retourné pour cette tête (API limitée). Auth réelle, JWT, métier, delta et rollback NON VÉRIFIÉS ; NO-GO. Aucun correctif applicatif justifié par cette inspection seule.
+
+
+## 29 novembre 2026 — préparation delta
+- Inventaire SQL agrégé en transaction READ ONLY : docs/sql/20261129_delta_inventory_readonly.sql. Identifie clés primaires et disponibilité created_at/updated_at, sans lignes métier. Non exécuté sur source/cible ; ne prouve ni concordance ni suppressions.
+- PR #1 ouverte, mergeable=false ; Auth réelle, RLS JWT, métier, delta et rollback NON VÉRIFIÉS. NO-GO. Aucune modification SQL appliquée.

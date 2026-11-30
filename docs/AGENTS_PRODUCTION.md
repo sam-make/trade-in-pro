@@ -119,3 +119,9 @@ La temporisation du smoke HTTP corrige une condition de concurrence possible ; e
 ## 29 novembre 2026 — préparation delta
 - Inventaire SQL agrégé en transaction READ ONLY : docs/sql/20261129_delta_inventory_readonly.sql. Identifie clés primaires et disponibilité created_at/updated_at, sans lignes métier. Non exécuté sur source/cible ; ne prouve ni concordance ni suppressions.
 - PR #1 ouverte, mergeable=false ; Auth réelle, RLS JWT, métier, delta et rollback NON VÉRIFIÉS. NO-GO. Aucune modification SQL appliquée.
+
+
+## 30 novembre 2026 — inventaire cible exécuté
+- PASSÉ : script docs/sql/20261129_delta_inventory_readonly.sql exécuté en transaction READ ONLY sur Supabase cible. 24 tables, toutes avec PK ; 3 PK composites ; 9 tables avec updated_at, 15 sans. Les ensembles de colonnes PK et la présence de created_at/updated_at concordent avec l'inventaire source fourni du 26/11 ; ordre des colonnes composites non contrôlé par ce script (tri alphabétique).
+- NON VÉRIFIÉ : contenu, suppressions, Auth/Storage, delta final, JWT, tests métier, rollback. Aucun accès à la source Lovable. PR #1 mergeable=false, tête inspectée 305c9aa ; aucun run PR retourné pour cette tête. Connecteur Cloudflare accessible, Preview non inspectée. NO-GO.
+- Aucun SQL d'écriture ni changement production. Les cinq revues complètes et sous-agents restent non exécutés.

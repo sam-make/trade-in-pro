@@ -125,3 +125,15 @@ La temporisation du smoke HTTP corrige une condition de concurrence possible ; e
 - PASSÉ : script docs/sql/20261129_delta_inventory_readonly.sql exécuté en transaction READ ONLY sur Supabase cible. 24 tables, toutes avec PK ; 3 PK composites ; 9 tables avec updated_at, 15 sans. Les ensembles de colonnes PK et la présence de created_at/updated_at concordent avec l'inventaire source fourni du 26/11 ; ordre des colonnes composites non contrôlé par ce script (tri alphabétique).
 - NON VÉRIFIÉ : contenu, suppressions, Auth/Storage, delta final, JWT, tests métier, rollback. Aucun accès à la source Lovable. PR #1 mergeable=false, tête inspectée 305c9aa ; aucun run PR retourné pour cette tête. Connecteur Cloudflare accessible, Preview non inspectée. NO-GO.
 - Aucun SQL d'écriture ni changement production. Les cinq revues complètes et sous-agents restent non exécutés.
+
+
+## Contrôle autonome du 19 décembre 2026 — lecture seule
+
+- Branche examinée : `migration-cloudflare`; PR #1 ouverte, brouillon, non fusionnée, tête `a8bb39695ea9d8fac7923acbc207b561e1228339`, `mergeable=false`.
+- Documents de gouvernance relus : `AGENTS.md`, `NOTES.md`, `docs/AGENTS_PRODUCTION.md`. Les règles interdisent toute écriture sur `main`, toute intervention sur Lovable et toute mise en production sans GO/accord.
+- GitHub Actions au commit de tête (événement push) : workflows « Agents Codex - contrôle de préparation » run **46445071832** et « Vérifier l'aperçu Cloudflare connecté à Supabase » run **46445071992** : **SUCCESS**. Aucun run associé à ce SHA n'a été retourné pour l'événement pull_request ; le statut combiné ne retourne aucun status externe. Ces succès ne prouvent pas les parcours Auth/RLS/métier.
+- Supabase `xuvaihwygkcwriqfnkbg` : statut API **INACTIVE**. Security Issues Advisor répond `unavailable` avec motif `project_not_active` ; aucun audit sécurité actuel ne peut être considéré comme propre. Aucune restauration déclenchée : son coût/impact n'a pas été confirmé par un devis actuel.
+- Cloudflare (compte Primary) : Worker `trade-in-pro` inspecté en lecture seule. `nodejs_compat` activé ; bindings publics `SUPABASE_URL` vers la cible et `SUPABASE_PUBLISHABLE_KEY` présents. Inventaire des secrets du Worker : **aucun secret** ; en particulier aucune liaison `SUPABASE_SERVICE_ROLE_KEY`. Sous-domaine workers.dev désactivé, aperçus activés. Les paramètres du Worker de base ne prouvent pas l'état des bindings propres à la Preview.
+- Tickets #2 à #7 restent ouverts. P0 non levés : login réel et récupération Auth avec compte de test, isolation JWT/RLS multi-boutiques, delta final source Lovable → cible (gel/sauvegarde/idempotence), parcours métier authentifiés. La cible étant inactive, les tests DB/Auth sont bloqués.
+- **GO/NO-GO : NO-GO inchangé.** Les cinq relectures complètes et les six sous-agents Codex ne sont pas exécutés dans cette session. Aucun correctif applicatif justifié par les contrôles lecture seule.
+- Aucun SQL, compte, secret, binding, route, ressource Lovable ou ressource de production modifié ; aucune restauration, suppression, fusion, publication ou dépense effectuée.

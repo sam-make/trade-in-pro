@@ -137,3 +137,20 @@ La temporisation du smoke HTTP corrige une condition de concurrence possible ; e
 - Tickets #2 à #7 restent ouverts. P0 non levés : login réel et récupération Auth avec compte de test, isolation JWT/RLS multi-boutiques, delta final source Lovable → cible (gel/sauvegarde/idempotence), parcours métier authentifiés. La cible étant inactive, les tests DB/Auth sont bloqués.
 - **GO/NO-GO : NO-GO inchangé.** Les cinq relectures complètes et les six sous-agents Codex ne sont pas exécutés dans cette session. Aucun correctif applicatif justifié par les contrôles lecture seule.
 - Aucun SQL, compte, secret, binding, route, ressource Lovable ou ressource de production modifié ; aucune restauration, suppression, fusion, publication ou dépense effectuée.
+
+
+## Contrôle GO/NO-GO du 20 décembre 2026
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Documents, tickets #2 à #7 et PR #1 consultés | PASSÉ | Lecture GitHub sur migration-cloudflare, tête b2346bb76b089e2ab11e32706d24ce5e8e7b1b06 |
+| CI Agents Codex - contrôle de préparation | PASSÉ (workflow seulement) | [Run 50498387306](https://github.com/sam-make/trade-in-pro/actions/runs/50498387306) ; ne prouve pas l'exécution des six sous-agents Codex |
+| Smoke Preview Cloudflare vers Supabase | ÉCHEC | [Run 50498387278](https://github.com/sam-make/trade-in-pro/actions/runs/50498387278) ; quatre routes SSR HTTP 200, puis échec DNS curl (6) Could not resolve host sur l'hôte Supabase |
+| Supabase cible | NO-GO / INACTIVE | État API de gestion confirmé le 20/12/2026 ; SQL, Auth et Security Advisor indisponibles |
+| Auth réelle et récupération | NON VÉRIFIÉ | Aucun login contrôlé, aucun parcours e-mail réel |
+| RLS/JWT et isolation entre boutiques | NON VÉRIFIÉ | Aucun test avec JWT de deux boutiques ; impossible tant que la cible est inactive |
+| Delta Lovable, gel, sauvegarde et rollback | NON VÉRIFIÉ | Aucun accès source ni rapprochement final exécuté |
+| Tests métier et ergonomie mobile authentifiée | NON VÉRIFIÉ | Les tests CI existants ne remplacent pas les scénarios réels |
+| Autorisation de fusion / bascule publique | NON ACQUISE | PR #1 en brouillon, non fusionnée ; déploiement public interdit |
+
+Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il constitue un signal réel d'indisponibilité de la cible. Reprendre le contrôle après remise en service de Supabase, sans présumer de son coût. Aucun changement de base, Lovable, production ou configuration Cloudflare.

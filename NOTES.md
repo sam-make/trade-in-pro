@@ -391,3 +391,14 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - Tickets #2 à #7 restent ouverts. P0 non levés : login réel et récupération Auth avec compte de test, isolation JWT/RLS multi-boutiques, delta final source Lovable → cible (gel/sauvegarde/idempotence), parcours métier authentifiés. La cible étant inactive, les tests DB/Auth sont bloqués.
 - **GO/NO-GO : NO-GO inchangé.** Les cinq relectures complètes et les six sous-agents Codex ne sont pas exécutés dans cette session. Aucun correctif applicatif justifié par les contrôles lecture seule.
 - Aucun SQL, compte, secret, binding, route, ressource Lovable ou ressource de production modifié ; aucune restauration, suppression, fusion, publication ou dépense effectuée.
+
+
+## Contrôle autonome du 20 décembre 2026 — CI et disponibilité Supabase
+
+- Branche migration-cloudflare, tête contrôlée : b2346bb76b089e2ab11e32706d24ce5e8e7b1b06. PR #1 toujours ouverte, brouillon, non fusionnée et mergeable=false.
+- Documents de gouvernance relus : AGENTS.md, NOTES.md et docs/AGENTS_PRODUCTION.md. Tickets #2 à #7 et PR #1 consultés.
+- GitHub Actions déclenchées par push sur cette tête : run 50498387306 « Agents Codex - contrôle de préparation » = SUCCESS ; run 50498387278 « Vérifier l'aperçu Cloudflare connecté à Supabase » = FAILURE. Le job HTTP/SSR a servi les quatre pages publiques en HTTP 200, puis le contrôle de connectivité a échoué : résolution DNS de l'hôte Supabase impossible (curl: (6) Could not resolve host). Ce résultat concorde avec l'état INACTIVE de la cible, mais ne permet pas de distinguer à lui seul une panne DNS externe d'un domaine indisponible parce que le projet est suspendu.
+- Supabase cible xuvaihwygkcwriqfnkbg : API de gestion = INACTIVE au contrôle du 20/12/2026. Aucune requête SQL/Auth ni Security Advisor n'est possible tant que le projet reste inactif. Aucune restauration déclenchée : coût et conséquences de remise en service non établis par une vérification actuelle.
+- Cloudflare : le diagramme d'architecture du Worker trade-in-pro a été consulté en lecture seule. Ce contrôle ne valide ni une connexion Auth réelle, ni les secrets de Preview, ni le comportement métier.
+- GO/NO-GO : NO-GO. P0 toujours bloqués : authentification réelle, isolation JWT/RLS multi-boutiques, synchronisation finale/delta Lovable et tests métier authentifiés. Les tickets #2 à #5 restent ouverts ; #6 et #7 restent ouverts. Le succès du workflow agents ne constitue pas un rapport d'exécution des six sous-agents Codex.
+- Aucun correctif applicatif sûr n'est justifié par ces résultats : le test réseau échoue sur l'indisponibilité de la cible, pas sur un défaut applicatif reproductible. Aucun SQL, compte, secret, binding, route, ressource Lovable ou ressource Cloudflare modifié ; aucune restauration, suppression, fusion, publication ou dépense effectuée.

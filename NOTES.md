@@ -402,3 +402,14 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - Cloudflare : le diagramme d'architecture du Worker trade-in-pro a été consulté en lecture seule. Ce contrôle ne valide ni une connexion Auth réelle, ni les secrets de Preview, ni le comportement métier.
 - GO/NO-GO : NO-GO. P0 toujours bloqués : authentification réelle, isolation JWT/RLS multi-boutiques, synchronisation finale/delta Lovable et tests métier authentifiés. Les tickets #2 à #5 restent ouverts ; #6 et #7 restent ouverts. Le succès du workflow agents ne constitue pas un rapport d'exécution des six sous-agents Codex.
 - Aucun correctif applicatif sûr n'est justifié par ces résultats : le test réseau échoue sur l'indisponibilité de la cible, pas sur un défaut applicatif reproductible. Aucun SQL, compte, secret, binding, route, ressource Lovable ou ressource Cloudflare modifié ; aucune restauration, suppression, fusion, publication ou dépense effectuée.
+
+
+## 21 décembre 2026 — contrôle autonome — disponibilité Supabase et CI Preview
+
+- HEAD de la PR #1 / branche `migration-cloudflare` vérifié : `f79c7ec6206d4d34f6192ca2ecc25817eecfc7fe`. PR toujours ouverte, brouillon, non fusionnée, `mergeable=false`.
+- Supabase cible `xuvaihwygkcwriqfnkbg` : API de gestion retourne encore `INACTIVE`. Aucune restauration déclenchée : les conditions de coût/impact ne sont pas établies et aucun service payant ne doit être activé sans accord.
+- GitHub Actions au HEAD : run Agents `50638968685` = SUCCESS ; run Preview `50638968736` = FAILURE. Le job HTTP/SSR a confirmé HTTP 200 pour /, /connexion, /mot-de-passe-oublie et /reset-password, puis a échoué à la résolution DNS de l'hôte Supabase (`curl: (6) Could not resolve host`). Les étapes navigateur ont été ignorées après cet échec.
+- Les commentaires Cloudflare de la PR confirment qu'une Preview du Worker `trade-in-pro` a été créée pour `f79c7ec`; cela ne valide ni Auth réelle ni disponibilité de la base. Aucun déploiement public n'a été effectué.
+- P0 : Auth réelle BLOQUÉE ; RLS/JWT et Security Advisor NON VÉRIFIABLES tant que la cible est inactive ; delta final Lovable/cible NON VÉRIFIÉ ; tests métier authentifiés NON VÉRIFIÉS. Les tickets #2 à #5 restent ouverts. #6 reste partiel ; #7 reste non vérifié (aucune observation UX réelle nouvelle).
+- Aucun correctif applicatif sûr n'est justifié : la panne observée est l'indisponibilité/résolution de la cible Supabase, pas un défaut applicatif reproductible. Aucun SQL, secret, compte, ressource Lovable, binding ou configuration Cloudflare modifié. Aucun coût, suppression, fusion ou déploiement public.
+- Décision : **NO-GO**. Prochaine action : rétablir l'accès au projet Supabase uniquement après confirmation que la restauration est sans coût, puis relancer Advisor, tests Auth/RLS et parcours métier ; ensuite seulement reprendre le delta final.

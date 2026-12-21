@@ -154,3 +154,20 @@ La temporisation du smoke HTTP corrige une condition de concurrence possible ; e
 | Autorisation de fusion / bascule publique | NON ACQUISE | PR #1 en brouillon, non fusionnée ; déploiement public interdit |
 
 Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il constitue un signal réel d'indisponibilité de la cible. Reprendre le contrôle après remise en service de Supabase, sans présumer de son coût. Aucun changement de base, Lovable, production ou configuration Cloudflare.
+
+
+## GO/NO-GO — 21 décembre 2026 — contrôle autonome
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, branche et PR #1 | PASSÉ / NO-GO | HEAD `f79c7ec6206d4d34f6192ca2ecc25817eecfc7fe`, branche `migration-cloudflare`; PR ouverte, brouillon, non fusionnée, `mergeable=false`. |
+| Workflow Agents | PASSÉ (contrat CI uniquement) | [Run 50638968685](https://github.com/sam-make/trade-in-pro/actions/runs/50638968685). Ne prouve pas l'exécution des six sous-agents Codex. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 50638968736](https://github.com/sam-make/trade-in-pro/actions/runs/50638968736) : quatre routes SSR HTTP 200 ; échec DNS `curl: (6) Could not resolve host` sur l'hôte Supabase ; étapes navigateur ignorées. |
+| Supabase cible | NO-GO / INACTIVE | API de gestion `get_project` confirme `INACTIVE` le 21/12/2026 ; SQL, Auth et Security Advisor indisponibles. |
+| Auth réelle | NON VÉRIFIÉ / BLOQUÉ | Aucun login ou reset réel testable tant que Supabase est inactive. |
+| RLS/JWT multi-boutiques | NON VÉRIFIÉ / BLOQUÉ | Aucun test avec JWT contrôlés ; Advisor inaccessible. |
+| Delta Lovable → cible, sauvegarde et rollback | NON VÉRIFIÉ | Aucun accès source ni rapprochement final ; ne pas synchroniser ni geler sans procédure approuvée. |
+| Parcours métier / mobile authentifié | NON VÉRIFIÉ | Le smoke SSR ne remplace pas les tests métier ; les étapes navigateur ont été ignorées après le blocage réseau. |
+| Autorisation de fusion / déploiement public | NON ACQUISE | Aucun GO collectif ni accord explicite ; déploiement public interdit. |
+
+**Décision : NO-GO maintenu.** Aucun correctif applicatif, SQL, secret, ressource Lovable ou configuration Cloudflare modifié. Aucune restauration Supabase, dépense, suppression, fusion ou publication publique.

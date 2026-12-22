@@ -161,8 +161,8 @@ Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il c
 | Critère | Verdict | Preuve / réserve |
 | --- | --- | --- |
 | Gouvernance, branche et PR #1 | PASSÉ / NO-GO | HEAD `f79c7ec6206d4d34f6192ca2ecc25817eecfc7fe`, branche `migration-cloudflare`; PR ouverte, brouillon, non fusionnée, `mergeable=false`. |
-| Workflow Agents | PASSÉ (contrat CI uniquement) | [Run 50638968685](https://github.com/sam-make/trade-in-pro/actions/runs/50638968685). Ne prouve pas l'exécution des six sous-agents Codex. |
-| Smoke Preview Cloudflare | ÉCHEC | [Run 50638968736](https://github.com/sam-make/trade-in-pro/actions/runs/50638968736) : quatre routes SSR HTTP 200 ; échec DNS `curl: (6) Could not resolve host` sur l'hôte Supabase ; étapes navigateur ignorées. |
+| Workflow Agents | PASSÉ (contrat CI uniquement) | [Run 51087298202](https://github.com/sam-make/trade-in-pro/actions/runs/51087298202). Ne prouve pas l'exécution des six sous-agents Codex. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 51087298215](https://github.com/sam-make/trade-in-pro/actions/runs/51087298215) : quatre routes SSR HTTP 200 ; échec DNS `curl: (6) Could not resolve host` sur l'hôte Supabase ; étapes navigateur ignorées. |
 | Supabase cible | NO-GO / INACTIVE | API de gestion `get_project` confirme `INACTIVE` le 21/12/2026 ; SQL, Auth et Security Advisor indisponibles. |
 | Auth réelle | NON VÉRIFIÉ / BLOQUÉ | Aucun login ou reset réel testable tant que Supabase est inactive. |
 | RLS/JWT multi-boutiques | NON VÉRIFIÉ / BLOQUÉ | Aucun test avec JWT contrôlés ; Advisor inaccessible. |
@@ -179,8 +179,8 @@ Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il c
 | Gouvernance, tickets #2 à #7 et PR #1 | PASSÉ / NO-GO | Documents relus sur `migration-cloudflare`; six tickets ouverts ; PR #1 ouverte, brouillon, non fusionnée. |
 | Supabase cible | NO-GO / INACTIVE | Management API `get_project` confirme `INACTIVE` le 22/12/2026 ; SQL/Auth/Advisor indisponibles. |
 | Restauration sans coût | NON ÉTABLI | Documentation officielle : fenêtre de restauration 90 jours ; les projets pausés ne facturent pas le compute pendant la pause, mais la remise en service ne constitue pas une garantie de coût nul. Aucun restore déclenché. |
-| GitHub Actions Agents | PASSÉ (contrat CI seulement) | [Run 50638968685](https://github.com/sam-make/trade-in-pro/actions/runs/50638968685). Ne prouve pas l'exécution des six sous-agents. |
-| Smoke Preview Cloudflare | ÉCHEC | [Run 50638968736](https://github.com/sam-make/trade-in-pro/actions/runs/50638968736) : routes SSR HTTP 200, puis erreur DNS vers Supabase ; aucun parcours Auth validé. |
+| GitHub Actions Agents | PASSÉ (contrat CI seulement) | [Run 51087298202](https://github.com/sam-make/trade-in-pro/actions/runs/51087298202). Ne prouve pas l'exécution des six sous-agents. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 51087298215](https://github.com/sam-make/trade-in-pro/actions/runs/51087298215) : le job HTTP/SSR échoue à l'étape d'attente/contrôle des URLs ; les étapes Playwright sont ignorées. Aucun parcours Auth validé. |
 | Cloudflare Worker | PARTIEL | Diagramme API consulté le 22/12 ; Preview activée, workers.dev public désactivé. L'état des bindings de Preview et les flux métier ne sont pas prouvés par le diagramme. |
 | Auth réelle | NON VÉRIFIÉ / BLOQUÉ | Projet Supabase inactif ; aucun login/reset réel. |
 | RLS/JWT multi-boutiques | NON VÉRIFIÉ / BLOQUÉ | Aucun test avec JWT de deux boutiques ; Security Advisor inaccessible. |

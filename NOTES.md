@@ -423,3 +423,8 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - GitHub Actions au SHA de contrôle documenté `f79c7ec6206d4d34f6192ca2ecc25817eecfc7fe` : run Agents `50638968685` = SUCCESS ; run Preview `50638968736` = FAILURE ; aucun run `pull_request` retourné pour ce SHA. Le dernier échec connu confirme quatre routes SSR HTTP 200 puis une erreur DNS vers Supabase. Il ne valide pas les parcours authentifiés.
 - P0 : authentification réelle BLOQUÉE ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta Lovable→cible, gel et sauvegarde NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les cinq revues complètes et six sous-agents Codex ne sont pas exécutés par cette session d'automatisation.
 - Décision **NO-GO**. Aucun correctif applicatif sûr justifié par les observations. Aucun changement sur Lovable, aucune requête SQL, aucun secret/binding/route modifié, aucune restauration, suppression, fusion, publication ou dépense.
+
+### Résultat CI des commits documentaires du 22/12/2026
+- Après actualisation de `NOTES.md` et du tableau GO/NO-GO sur `migration-cloudflare`, les workflows push se sont terminés : Agents run **51087298202 = SUCCESS** ; Preview run **51087298215 = FAILURE**.
+- Détail jobs : le contrôle du contrat des six agents et des gardes production passe. Le job HTTP/SSR échoue à l'étape « Attendre la propagation de la préproduction, puis tester les URLs sans identifiants » ; les étapes Playwright PC/mobile sont ignorées. Aucune preuve d'Auth réelle.
+- Cette exécution ne change pas la décision NO-GO. Aucune correction applicative ni modification de ressource.

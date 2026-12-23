@@ -189,3 +189,21 @@ Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il c
 | Autorisation de fusion / déploiement public | NON ACQUISE | Aucun GO collectif ni accord explicite ; déploiement public interdit. |
 
 **Décision : NO-GO.** Prochaine action : vérifier dans le dashboard Supabase la fenêtre restante de restauration et les quotas/conditions de compute de l'organisation ; ne restaurer que si le coût nul est établi. Puis relancer Advisor, tests Auth/RLS et parcours métier. Aucun changement de base, Lovable, production ou configuration Cloudflare.
+
+
+## GO/NO-GO — 23 décembre 2026 — contrôle autonome
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, tickets #2 à #7 et PR #1 | PASSÉ / NO-GO | HEAD contrôlé `912be29ca61e10aa0aa74cf51f0a7ad59b68bc33`; PR #1 ouverte, brouillon, non fusionnée, `mergeable=false`; six tickets ouverts. |
+| CI Agents | PASSÉ (contrat CI uniquement) | [Run 51087422856](https://github.com/sam-make/trade-in-pro/actions/runs/51087422856). Ne prouve pas les six sous-agents. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 51087423018](https://github.com/sam-make/trade-in-pro/actions/runs/51087423018). Le workflow Preview est rouge ; aucune validation Auth réelle n'en découle. |
+| Supabase cible | NO-GO / INACTIVE | Management API `get_project` le 23/12/2026 : `INACTIVE`; SQL, Auth et Advisor indisponibles. |
+| Restauration sans coût | NON ÉTABLI | Documentation mise à jour 22/09/2026 : restauration possible jusqu'à 1 an ; Free restore limité à DB ≤1 GB, quota DB Free 500 MB. Taille de la base inactive inconnue ; aucun restore déclenché. |
+| Auth réelle | NON VÉRIFIÉ / BLOQUÉ | Aucun login/reset réel possible sur la cible inactive. |
+| RLS/JWT multi-boutiques | NON VÉRIFIÉ / BLOQUÉ | Aucun test avec JWT de deux boutiques ; Advisor inaccessible. |
+| Delta Lovable → cible, sauvegarde et rollback | NON VÉRIFIÉ | Aucun rapprochement final ni gel/synchronisation déclenché. |
+| Tests métier et UX mobile authentifiés | NON VÉRIFIÉ | Aucun parcours réel authentifié exécuté. |
+| Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite ; PR non fusionnée et production non déployée. |
+
+**Décision : NO-GO maintenu.** Ne pas reprendre l'ancienne mention « restauration 90 jours » : la documentation Supabase courante indique jusqu'à un an. Cette fenêtre ne garantit pas à elle seule l'éligibilité Free ni l'absence de dépassement de quota. Avant toute restauration, il faut établir l'éligibilité (notamment taille DB ≤1 GB) et le risque de dépassement du quota Free de 500 MB. Aucun changement de base, Lovable, configuration Cloudflare ou production.

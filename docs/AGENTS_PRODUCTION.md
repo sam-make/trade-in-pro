@@ -225,3 +225,13 @@ Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il c
 | Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
 
 **Décision : NO-GO maintenu.** Prochaine étape : établir l'éligibilité et le quota de la base inactive dans Supabase avant toute restauration ; puis relancer Advisor, Auth/RLS et tests métier. Aucun changement de base, Lovable, configuration Cloudflare ou production.
+
+
+### Complément GO/NO-GO — CI du 24/12/2026
+
+| Commit | Agents | Preview | Diagnostic |
+| --- | --- | --- | --- |
+| `42f7ba49d483e4875f3244c29da1cef7567bfc8a` | [51608107882](https://github.com/sam-make/trade-in-pro/actions/runs/51608107882) SUCCESS | [51608107860](https://github.com/sam-make/trade-in-pro/actions/runs/51608107860) FAILURE | Échec DNS `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co` dans le job HTTP SSR/Auth. |
+| `72145597c43948b1c12179880d4ea8806540e02a` | [51608115275](https://github.com/sam-make/trade-in-pro/actions/runs/51608115275) SUCCESS | [51608115189](https://github.com/sam-make/trade-in-pro/actions/runs/51608115189) FAILURE | Preview rouge ; aucune validation Auth/RLS/métier. |
+
+Le workflow Agents confirme uniquement les gardes CI. La cible Supabase est toujours INACTIVE ; Auth/RLS et parcours métier restent BLOQUÉS/NON VÉRIFIÉS. **NO-GO maintenu.**

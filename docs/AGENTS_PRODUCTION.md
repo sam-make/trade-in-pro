@@ -207,3 +207,21 @@ Décision : NO-GO maintenu. Ne pas masquer l'échec réseau du smoke test : il c
 | Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite ; PR non fusionnée et production non déployée. |
 
 **Décision : NO-GO maintenu.** Ne pas reprendre l'ancienne mention « restauration 90 jours » : la documentation Supabase courante indique jusqu'à un an. Cette fenêtre ne garantit pas à elle seule l'éligibilité Free ni l'absence de dépassement de quota. Avant toute restauration, il faut établir l'éligibilité (notamment taille DB ≤1 GB) et le risque de dépassement du quota Free de 500 MB. Aucun changement de base, Lovable, configuration Cloudflare ou production.
+
+
+## GO/NO-GO — 24 décembre 2026 — contrôle autonome
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, tickets #2 à #7, PR #1 | PASSÉ / NO-GO | Trois documents relus sur `migration-cloudflare`; six tickets ouverts ; PR #1 ouverte, brouillon, non fusionnée. |
+| Supabase cible | NO-GO / INACTIVE | Management API `get_project` du 24/12/2026. SQL/Auth/Advisor non disponibles. |
+| Cloudflare Worker | PARTIEL | Diagramme API du 24/12 : Preview activée, workers.dev public désactivé, logs/traces désactivés. Aucune preuve d'Auth ou de fonctionnement DB. |
+| GitHub Actions au HEAD courant | NON VÉRIFIÉ | Aucun run associé à la tête candidate n'a été retourné par la recherche effectuée ; ne pas réutiliser les anciens runs comme preuve actuelle. |
+| Restauration sans coût | NON ÉTABLI | Documentation officielle : fenêtre jusqu'à 1 an ; reprise Free conditionnée notamment à DB <= 1 GB, quota DB Free 500 MB. Taille de la cible inconnue. Aucun restore déclenché. |
+| Auth réelle | BLOQUÉ / NON VÉRIFIÉ | Cible inactive ; aucun login/reset contrôlé. |
+| RLS/JWT multi-boutiques | BLOQUÉ / NON VÉRIFIÉ | Aucun test avec JWT de deux boutiques ; Advisor inaccessible. |
+| Delta Lovable → cible, sauvegarde et rollback | NON VÉRIFIÉ | Pas de comparaison finale, gel ni synchronisation. |
+| Tests métier et UX mobile authentifiés | NON VÉRIFIÉ | Aucun parcours réel authentifié exécuté. |
+| Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
+
+**Décision : NO-GO maintenu.** Prochaine étape : établir l'éligibilité et le quota de la base inactive dans Supabase avant toute restauration ; puis relancer Advisor, Auth/RLS et tests métier. Aucun changement de base, Lovable, configuration Cloudflare ou production.

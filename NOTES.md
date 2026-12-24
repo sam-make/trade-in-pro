@@ -440,3 +440,14 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - Cloudflare : le diagramme du Worker `trade-in-pro` a été consulté via le connecteur, en lecture seule. Cela ne démontre ni les bindings spécifiques à la Preview, ni une connexion Supabase fonctionnelle, ni Auth/RLS/métier. Aucun binding, secret, route, Worker ou déploiement modifié.
 - P0 : Auth réelle BLOQUÉE ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta final Lovable→cible, gel, sauvegarde et rollback NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les six sous-agents Codex ne sont pas exécutés par cette session d'automatisation.
 - Décision : **NO-GO**. Aucune modification Lovable, aucune requête SQL, aucun compte/secret, aucune suppression, restauration, dépense, fusion ou publication de production.
+
+
+## Contrôle autonome du 24 décembre 2026 — revalidation connecteurs et documentation Supabase
+
+- Relecture de `AGENTS.md`, `NOTES.md` et `docs/AGENTS_PRODUCTION.md` sur `migration-cloudflare`. Tickets #2 à #7 consultés : tous ouverts. PR #1 consultée : ouverte, brouillon, non fusionnée.
+- Supabase Management API `get_project` : cible `xuvaihwygkcwriqfnkbg` toujours `INACTIVE`. Aucun SQL/Auth/Advisor exécuté et aucune restauration déclenchée.
+- Cloudflare API : diagramme du Worker `trade-in-pro` consulté le 24/12. Preview activée sur la version déployée ; hostname `workers.dev` public désactivé. Journaux et traces Worker désactivés. Ce contrôle d'architecture ne prouve ni connectivité Supabase, ni Auth, ni RLS/JWT, ni flux métier.
+- CI : la recherche GitHub n'a pas fourni de runs associés à la tête candidate consultée ; aucun résultat CI actuel ne peut donc être déclaré PASSÉ ou ÉCHEC sur cette seule base. Les anciens runs cités dans les entrées précédentes ne sont pas requalifiés comme résultats du 24/12.
+- Documentation Supabase officielle consultée le 24/12 : restauration d'un projet Free suspendu possible jusqu'à 1 an ; la reprise sur Free est conditionnée notamment à une taille DB <= 1 GB, tandis que le quota Free affiché est 500 MB. La taille de la cible inactive n'est pas accessible ; l'éligibilité et l'absence de dépassement ne sont donc pas établies. Sources : https://supabase.com/docs/guides/platform/free-project-pausing (mise à jour 22/09/2026), https://supabase.com/docs/guides/platform/project-transfer/pause-project, https://supabase.com/docs/guides/platform/billing-on-supabase.
+- P0 : Auth réelle BLOQUÉE ; RLS/JWT et Security Advisor NON VÉRIFIABLES ; delta Lovable→cible, gel/sauvegarde/rollback NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les six sous-agents Codex ne sont pas exécutés par cette session.
+- Décision **NO-GO**. Aucun correctif applicatif justifié par les contrôles lecture seule. Aucun changement de Lovable, aucune requête SQL, aucun secret/binding/route modifié, aucune restauration, suppression, fusion, publication ou dépense.

@@ -246,3 +246,21 @@ Le workflow Agents confirme uniquement les gardes CI. La cible Supabase est touj
 - GitHub Actions : pour le dernier commit documentaire référencé dans le suivi (`72145597c43948b1c12179880d4ea8806540e02a`), push Agents run [51608115275](https://github.com/sam-make/trade-in-pro/actions/runs/51608115275) = SUCCESS et Preview run [51608115189](https://github.com/sam-make/trade-in-pro/actions/runs/51608115189) = FAILURE. Aucun run pull_request retourné pour ce SHA. Le job Preview échoue à l'étape d'attente/contrôle HTTP SSR ; Playwright PC/mobile est ignoré. Le succès Agents valide le contrat CI, pas l'exécution des six sous-agents Codex.
 - P0 : authentification réelle BLOQUÉE par l'inactivité de la cible ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta Lovable→cible, gel, sauvegarde et rollback NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les six sous-agents Codex n'ont pas été exécutés dans cette session.
 - Décision : **NO-GO**. Aucun correctif applicatif sûr justifié par ces résultats. Aucun changement Lovable, SQL, compte, secret, binding, route ou ressource Cloudflare ; aucune restauration, suppression, fusion, publication ou dépense.
+
+
+## GO/NO-GO — 26 décembre 2026 — contrôle autonome
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, tickets #2 à #7, PR #1 | PASSÉ / NO-GO | HEAD contrôlé `95f7783f94ccd34c2dc832cac4b4ef282a7a35e5`; PR #1 ouverte, brouillon, non fusionnée, `mergeable=false`; six tickets ouverts. |
+| CI Agents | PASSÉ (contrat CI uniquement) | [Run 51799127322](https://github.com/sam-make/trade-in-pro/actions/runs/51799127322). Ne prouve pas l'exécution des sous-agents Codex. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 51799127378](https://github.com/sam-make/trade-in-pro/actions/runs/51799127378) : quatre routes SSR HTTP 200, puis erreur DNS Supabase `curl: (6) Could not resolve host`; Playwright PC/mobile ignoré. Journal du job consulté. |
+| Supabase cible | NO-GO / INACTIVE | Management API `get_project` confirme `INACTIVE`. L'organisation est Free ; les trois projets listés sont tous inactifs. SQL/Auth/Advisor indisponibles. |
+| Restauration gratuite | NON ÉTABLIE | Docs officielles : fenêtre jusqu'à un an ; restauration Free possible si DB <= 1 GB ; quota DB Free 500 MB ; Nano compute annoncé à 0 $. Taille et usage de la cible inconnus, donc coût nul/restriction non garantis. Aucun restore déclenché. |
+| Auth réelle | BLOQUÉ / NON VÉRIFIÉ | Cible inactive ; aucun login/reset contrôlé. |
+| RLS/JWT multi-boutiques | BLOQUÉ / NON VÉRIFIÉ | Aucun test avec JWT de deux boutiques ; Advisor inaccessible. |
+| Delta Lovable → cible, sauvegarde et rollback | NON VÉRIFIÉ | Pas de comparaison finale, gel ni synchronisation. |
+| Tests métier et UX mobile authentifiés | NON VÉRIFIÉ | Smoke SSR seulement ; Playwright ignoré après l'échec DNS. |
+| Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
+
+**Décision : NO-GO maintenu.** Prochaine étape : établir la taille/éligibilité et le risque de dépassement Free de la cible inactive avant toute restauration. Puis relancer Advisor, Auth/RLS et les tests métier. Aucun changement de base, Lovable, configuration Cloudflare ou production.

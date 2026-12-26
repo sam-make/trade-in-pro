@@ -469,3 +469,22 @@ Détails, portée réelle et preuves : [docs/AUDIT_PREPROD_2026-11-23.md](docs/A
 - GitHub Actions : pour le dernier commit documentaire référencé dans le suivi (`72145597c43948b1c12179880d4ea8806540e02a`), push Agents run [51608115275](https://github.com/sam-make/trade-in-pro/actions/runs/51608115275) = SUCCESS et Preview run [51608115189](https://github.com/sam-make/trade-in-pro/actions/runs/51608115189) = FAILURE. Aucun run pull_request retourné pour ce SHA. Le job Preview échoue à l'étape d'attente/contrôle HTTP SSR ; Playwright PC/mobile est ignoré. Le succès Agents valide le contrat CI, pas l'exécution des six sous-agents Codex.
 - P0 : authentification réelle BLOQUÉE par l'inactivité de la cible ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta Lovable→cible, gel, sauvegarde et rollback NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les six sous-agents Codex n'ont pas été exécutés dans cette session.
 - Décision : **NO-GO**. Aucun correctif applicatif sûr justifié par ces résultats. Aucun changement Lovable, SQL, compte, secret, binding, route ou ressource Cloudflare ; aucune restauration, suppression, fusion, publication ou dépense.
+
+
+## Contrôle autonome du 26 décembre 2026 — revalidation API, CI et conditions Free
+
+- Branche inspectée : `migration-cloudflare`, HEAD `95f7783f94ccd34c2dc832cac4b4ef282a7a35e5`. PR #1 ouverte, brouillon, non fusionnée, `mergeable=false`, base `main`.
+- Gouvernance : `AGENTS.md`, `NOTES.md`, `docs/AGENTS_PRODUCTION.md` relus sur la branche. Tickets #2 à #7 consultés ; tous restent ouverts.
+- GitHub Actions au HEAD : push Agents [51799127322](https://github.com/sam-make/trade-in-pro/actions/runs/51799127322) = SUCCESS ; push Preview [51799127378](https://github.com/sam-make/trade-in-pro/actions/runs/51799127378) = FAILURE ; aucun run `pull_request` retourné pour ce SHA. Le job Agents valide uniquement le contrat de délégation et les gardes CI, pas l'exécution réelle des sous-agents. Le job Preview réussit les quatre pages SSR HTTP 200 puis échoue à la résolution DNS de l'hôte Supabase (`curl: (6) Could not resolve host`) ; Playwright PC/mobile est ignoré. Journaux du job Preview consultés.
+- Supabase : Management API confirme la cible `xuvaihwygkcwriqfnkbg` = `INACTIVE`. L'organisation est au plan `free` ; trois projets sont listés dans cette organisation et tous trois sont `INACTIVE`. Aucun SQL, Auth ou Security Advisor n'a été exécuté car la cible est inactive.
+- Conditions officielles revérifiées le 26/12 : les projets Free peuvent être restaurés jusqu'à un an après suspension ; la reprise sur Free est conditionnée notamment à une taille DB <= 1 GB ; le quota de base de données Free est 500 MB ; le compute Nano Free est annoncé à 0 $ ; un maximum de deux projets Free actifs est autorisé par utilisateur/org selon les règles de compte, les projets pausés ne comptant pas dans ce quota. Le nombre de projets actuellement actifs est donc nul d'après l'API, mais la taille de la cible inactive, son usage et les éventuels dépassements ne sont pas connus. **Cela ne suffit pas à garantir l'absence de coût ou de restriction** : aucune restauration déclenchée.
+- Cloudflare : diagramme API du Worker `trade-in-pro` consulté le 26/12 en lecture seule. Preview activée ; workers.dev public désactivé ; version déployée inchangée depuis le 20/11. Logs et traces désactivés. Le diagramme ne valide ni la connectivité DB, ni Auth, RLS/JWT ou les parcours métier.
+- P0 : Auth réelle BLOQUÉE ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta Lovable→cible, gel, export et rollback NON VÉRIFIÉS ; parcours métier authentifiés NON VÉRIFIÉS. Les six sous-agents Codex ne sont pas exécutés par cette session d'automatisation.
+- Décision **NO-GO**. Aucun correctif applicatif sûr justifié par les observations. Aucun changement Lovable, aucune requête SQL, aucun secret/binding/route modifié, aucune restauration, suppression, fusion, publication ou dépense.
+
+Sources officielles consultées le 26/12 :
+- https://supabase.com/docs/guides/platform/free-project-pausing (fenêtre de restauration d'un an)
+- https://supabase.com/docs/guides/platform/project-transfer/pause-project (limite de taille pour restauration Free)
+- https://supabase.com/docs/guides/platform/manage-your-usage/compute (Nano Free à 0 $)
+- https://supabase.com/docs/guides/platform/billing-faq (quota de projets actifs et règles de facturation)
+- https://supabase.com/docs/guides/platform/billing-on-supabase (quotas Free)

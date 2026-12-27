@@ -284,3 +284,14 @@ Le workflow Agents confirme uniquement les gardes CI. La cible Supabase est touj
 | Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
 
 **Décision : NO-GO maintenu.** Ne pas confondre restauration initiale du 20/11 avec état actuel ou bascule finale. Prochaine étape : vérifier la taille et l'usage de la cible inactive, sans restauration ni dépense ; après confirmation du coût nul seulement, restaurer et refaire les audits Auth/RLS/métier. Aucun changement de Lovable, SQL, secret, configuration Cloudflare ou production.
+
+
+### Complément post-commit — 27 décembre 2026
+| Commit | Agents | Preview |
+| --- | --- | --- |
+| `d4841b873ca8072620e1014d72200f16aa10ee88` | [52127755919](https://github.com/sam-make/trade-in-pro/actions/runs/52127755919) SUCCESS | [52127755966](https://github.com/sam-make/trade-in-pro/actions/runs/52127755966) FAILURE |
+| `27bb4cfb4ed0cfc6665b6a06c74667a5d170a99f` | [52127759291](https://github.com/sam-make/trade-in-pro/actions/runs/52127759291) SUCCESS | [52127759334](https://github.com/sam-make/trade-in-pro/actions/runs/52127759334) FAILURE |
+
+Le workflow Agents valide uniquement le contrat/gardes CI. Les échecs Preview sont cohérents avec la cible inactive ; le journal détaillé du run précédent 51967213094 a confirmé quatre routes SSR HTTP 200 puis l'échec DNS Supabase, sans exécuter Playwright. Ne pas présenter ce journal du 26/12 comme un journal détaillé des runs du 27/12.
+
+Risque sécurité historique à rouvrir dès que Supabase est accessible : Advisor du 20/11 = 1 INFO + 3 WARN ; 12 fonctions SECURITY DEFINER inspectées, 10 précédemment exécutables par anon/authenticated, deux fonctions seed ensuite restreintes. Nouvel Advisor, revue des GRANT et test négatif multi-boutiques obligatoires. **NO-GO maintenu.**

@@ -264,3 +264,23 @@ Le workflow Agents confirme uniquement les gardes CI. La cible Supabase est touj
 | Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
 
 **Décision : NO-GO maintenu.** Prochaine étape : établir la taille/éligibilité et le risque de dépassement Free de la cible inactive avant toute restauration. Puis relancer Advisor, Auth/RLS et les tests métier. Aucun changement de base, Lovable, configuration Cloudflare ou production.
+
+
+## GO/NO-GO — 27 décembre 2026 — vérification indépendante des ressources
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, tickets #2 à #7, PR #1 | PASSÉ / NO-GO | Trois documents relus ; six tickets consultés et ouverts ; PR #1 ouverte, brouillon, non fusionnée. HEAD `91e46fbfba1fcf4e54aa6e74f1fff9d7c58d3219`. |
+| Historique de restauration initiale | PASSÉ (preuve historique du 20/11) | `NOTES.md` documente 24/24 tables métier, 538 lignes, 17 comptes Auth, 61 politiques RLS, 18 triggers et 4 politiques Storage restaurés/contrôlés. Ne prouve pas le delta final ni l'état actuel. |
+| Supabase cible actuelle | NO-GO / INACTIVE | Management API `get_project` du 27/12 : `INACTIVE`. SQL/Auth/Advisor indisponibles. |
+| Restauration sans coût | NON ÉTABLI | Docs : restauration jusqu'à un an ; seuil de restauration Free DB <= 1 GB ; quota DB Free 500 MB ; Nano compute annoncé à 0 $. Taille/usage réel inconnus : aucun coût nul ni absence de restriction ne peut être garanti. Aucun restore déclenché. |
+| CI Agents | PASSÉ (contrat CI uniquement) | [Run 51967213044](https://github.com/sam-make/trade-in-pro/actions/runs/51967213044) SUCCESS. Ne prouve pas l'exécution des six sous-agents Codex. |
+| Smoke Preview Cloudflare | ÉCHEC | [Run 51967213094](https://github.com/sam-make/trade-in-pro/actions/runs/51967213094) FAILURE ; quatre routes SSR HTTP 200 puis erreur DNS Supabase ; Playwright PC/mobile ignoré. |
+| Worker Cloudflare | CONFIGURATION INSPECTÉE | Diagramme API du 27/12 : Preview activée, workers.dev public désactivé, version inchangée depuis le 20/11, logs/traces désactivés. Pas de preuve de connexion DB/Auth. |
+| Auth réelle | BLOQUÉ / NON VÉRIFIÉ | Aucun login/reset navigateur réel ; cible inactive. |
+| RLS/JWT multi-boutiques | NON VÉRIFIÉ ACTUELLEMENT | Contrôles SQL initiaux documentés le 20/11 ; pas de revalidation possible aujourd'hui, Advisor indisponible. |
+| Delta Lovable → cible, gel, export et rollback | NON VÉRIFIÉ | Les empreintes du snapshot initial ne remplacent pas un delta final postérieur au gel. Source Lovable non touchée. |
+| Tests métier et UX mobile authentifiés | NON VÉRIFIÉ | Playwright ignoré après échec réseau ; pas de parcours réel authentifié. |
+| Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
+
+**Décision : NO-GO maintenu.** Ne pas confondre restauration initiale du 20/11 avec état actuel ou bascule finale. Prochaine étape : vérifier la taille et l'usage de la cible inactive, sans restauration ni dépense ; après confirmation du coût nul seulement, restaurer et refaire les audits Auth/RLS/métier. Aucun changement de Lovable, SQL, secret, configuration Cloudflare ou production.

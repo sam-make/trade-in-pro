@@ -295,3 +295,22 @@ Le workflow Agents confirme uniquement les gardes CI. La cible Supabase est touj
 Le workflow Agents valide uniquement le contrat/gardes CI. Les échecs Preview sont cohérents avec la cible inactive ; le journal détaillé du run précédent 51967213094 a confirmé quatre routes SSR HTTP 200 puis l'échec DNS Supabase, sans exécuter Playwright. Ne pas présenter ce journal du 26/12 comme un journal détaillé des runs du 27/12.
 
 Risque sécurité historique à rouvrir dès que Supabase est accessible : Advisor du 20/11 = 1 INFO + 3 WARN ; 12 fonctions SECURITY DEFINER inspectées, 10 précédemment exécutables par anon/authenticated, deux fonctions seed ensuite restreintes. Nouvel Advisor, revue des GRANT et test négatif multi-boutiques obligatoires. **NO-GO maintenu.**
+
+
+## Contrôle GO/NO-GO — 2026-12-28
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance, tickets #2 à #7, PR #1 | PASSÉ / NO-GO | Trois documents relus ; six tickets ouverts ; PR #1 ouverte, brouillon, non fusionnée, HEAD `75f9eccffd6ca16d3fe614a14754631941ad0da4`. |
+| CI Agents | PASSÉ (contrat CI uniquement) | [Run 52127835876](https://github.com/sam-make/trade-in-pro/actions/runs/52127835876). Ne prouve pas l'exécution des six sous-agents. |
+| Preview Cloudflare | ÉCHEC | [Run 52127835882](https://github.com/sam-make/trade-in-pro/actions/runs/52127835882) = FAILURE. Aucun run pull_request retourné pour le SHA. Diagnostic détaillé non relu sur ce run. |
+| Supabase cible | NO-GO / INACTIVE | Management API du 28/12 ; trois projets listés dans l'organisation, tous INACTIVE. |
+| Security Advisor / health | NON DISPONIBLE | API Issues retourne checks security/performance/health `unavailable`, cause `project_not_active`. Ne pas interpréter `issues: []` comme PASS. |
+| Restauration sans coût | NON ÉTABLIE | Docs : restauration jusqu'à un an ; condition Free DB <= 1 GB ; quota DB Free 500 MB. Taille/usage réel inconnus ; aucun restore déclenché. |
+| Auth réelle | BLOQUÉE / NON VÉRIFIÉE | Cible inactive ; aucun login/reset réel. |
+| RLS/JWT multi-boutiques | NON VÉRIFIÉ | Aucun audit actuel ni test JWT possible. |
+| Delta Lovable → cible, sauvegarde/rollback | NON VÉRIFIÉ | Pas de comparaison finale ni test de restauration. Lovable non consulté/modifié. |
+| Tests métier authentifiés / mobile | NON VÉRIFIÉ | Aucun parcours réel authentifié validé. |
+| Fusion / déploiement public | NO-GO | Aucun GO global ni accord explicite. |
+
+**Décision : NO-GO maintenu.** Aucun changement de base, Lovable, secret, ressource Cloudflare ou production. Aucune dépense, restauration, suppression, fusion ou publication.

@@ -533,3 +533,10 @@ Sources officielles consultées le 26/12 :
 - P0 : authentification réelle BLOQUÉE par la cible inactive ; RLS/JWT et Advisor NON VÉRIFIABLES ; delta final Lovable→cible, sauvegarde/rollback et tests métier authentifiés NON VÉRIFIÉS. L'instantané historique du 20/11 (24 tables/538 lignes, 17 comptes Auth, 61 politiques RLS) n'est pas une validation du delta final ni de l'état actuel.
 - Les cinq revues obligatoires et les six sous-agents Codex ne sont pas déclarés terminés. Aucun correctif applicatif sûr justifié par les contrôles actuels. Aucun changement Lovable, SQL, compte, secret, binding, route ou ressource Cloudflare ; aucune restauration, suppression, dépense, fusion ou publication.
 - Décision : **NO-GO**. Prochaine étape : établir la taille/usage et l'éligibilité Free de la cible sans la restaurer ; seulement après confirmation explicite de l'absence de coût et de restriction, réactiver puis refaire Security Advisor, GRANT/RLS/JWT, authentification et tests métier.
+
+
+### Complément post-commit — 29 décembre 2026
+- Après les mises à jour documentaires, Actions push pour le commit `6c29a622ce0b9baa420b46f478c6fb2713a80b29` : Agents [52550167462](https://github.com/sam-make/trade-in-pro/actions/runs/52550167462) SUCCESS ; Preview [52550167217](https://github.com/sam-make/trade-in-pro/actions/runs/52550167217) FAILURE.
+- Journal Preview relu : `/`, `/connexion`, `/mot-de-passe-oublie`, `/reset-password` répondent HTTP 200 ; l'étape suivante échoue sur `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`. Les étapes Playwright PC/mobile sont ignorées. L'HTTP 200 ne valide pas l'authentification.
+- Supabase Issues appelé directement le 29/12 : checks security, performance et health = `unavailable`, raison `project_not_active`; `issues: []` ne vaut pas PASS.
+- Aucun correctif applicatif sûr justifié : la cible reste inactive et le smoke échoue sur résolution DNS. Aucun changement de code applicatif, base, Lovable, secret, configuration Cloudflare ou production. **NO-GO maintenu.**

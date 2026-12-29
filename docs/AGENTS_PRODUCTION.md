@@ -342,3 +342,13 @@ Risque sécurité historique à rouvrir dès que Supabase est accessible : Advis
 | Preview Cloudflare / Supabase | FAILURE | [Run 52550167217](https://github.com/sam-make/trade-in-pro/actions/runs/52550167217). Journal du job relu : quatre routes SSR HTTP 200, puis échec DNS `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`; Playwright PC/mobile ignoré. |
 
 Supabase Issues appelé directement le 29/12 : security, performance et health = `unavailable`, cause `project_not_active`. Ne pas interpréter `issues: []` comme un contrôle sans vulnérabilité. Auth/RLS/métier restent non validés. **NO-GO maintenu.**
+
+
+### Vérification finale CI — 29 décembre 2026
+
+| Workflow | Résultat | Preuve |
+| --- | --- | --- |
+| Agents | SUCCESS (contrat/gardes uniquement) | [Run 52550325956](https://github.com/sam-make/trade-in-pro/actions/runs/52550325956). |
+| Preview | FAILURE | [Run 52550326277](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277). Journal relu : quatre routes SSR HTTP 200, puis erreur DNS `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`; Playwright ignoré. |
+
+**NO-GO maintenu.** Le workflow Agents ne prouve pas l'exécution des six sous-agents Codex ; l'HTTP 200 ne valide pas Auth. Aucun changement applicatif ni ressource externe.

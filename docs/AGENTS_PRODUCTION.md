@@ -314,3 +314,21 @@ Risque sécurité historique à rouvrir dès que Supabase est accessible : Advis
 | Fusion / déploiement public | NO-GO | Aucun GO global ni accord explicite. |
 
 **Décision : NO-GO maintenu.** Aucun changement de base, Lovable, secret, ressource Cloudflare ou production. Aucune dépense, restauration, suppression, fusion ou publication.
+
+
+## GO/NO-GO — 29 décembre 2026 — contrôle direct des connecteurs
+
+| Critère | Verdict | Preuve / réserve |
+| --- | --- | --- |
+| Gouvernance et PR | PASSÉ / NO-GO | Trois documents relus sur `migration-cloudflare`; tickets #2 à #7 consultés et ouverts ; PR #1 ouverte, brouillon, non fusionnée. |
+| Actions au commit récent | NON VÉRIFIÉ | Recherche des runs `push` pour `7f9cbb17f48b895625ee4969d4d922fe0dcd4081` : aucun run retourné. Les runs historiques ne valent pas preuve pour ce commit. |
+| Supabase cible | NO-GO / INACTIVE | Management API `get_project` du 29/12 : `xuvaihwygkcwriqfnkbg` INACTIVE, PostgreSQL 17.12, région eu-west-3. Trois projets de l'organisation, tous INACTIVE. SQL/Auth/Advisor indisponibles. |
+| Coût de restauration Free | NON ÉTABLI | Documentation du 29/12 : Free = 2 projets actifs ; projets pausés exclus de la limite ; quota DB 500 MB ; tentative de restauration Free possible jusqu'à 1 GB ; Nano Free à 0 USD ; projets suspendus sans compute facturé. Taille DB/usage réel de la cible inconnus, donc aucune garantie d'absence de restriction. Aucun restore déclenché. |
+| Cloudflare Worker | CONFIGURATION INSPECTÉE | Diagramme API du 29/12 à 15:14 UTC : Preview activée, workers.dev public désactivé, logs/traces désactivés. Aucun changement. Ne prouve pas Auth/DB/RLS. |
+| Auth réelle | BLOQUÉE / NON VÉRIFIÉE | Cible inactive ; aucun login/reset réel. |
+| RLS/JWT et Security Advisor | NON VÉRIFIÉS / INDISPONIBLES | Aucun contrôle actuel possible ; les contrôles historiques du 20/11 ne constituent pas une validation actuelle. |
+| Delta Lovable → cible, sauvegarde/rollback | NON VÉRIFIÉ | Snapshot initial documenté (24 tables/538 lignes, 17 comptes Auth) ; aucun delta final postérieur au gel ni test de restauration. Lovable non consulté/modifié. |
+| Tests métier authentifiés/mobile | NON VÉRIFIÉS | Aucun parcours réel authentifié exécuté. |
+| Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
+
+**Décision : NO-GO maintenu.** Avant toute restauration, établir l'éligibilité Free, la taille/usage et l'absence de dépassement ou restriction. Après remise en service seulement : refaire Advisor, GRANT, RLS/JWT, Auth, delta de données, sauvegarde/rollback et tests métier. Aucun changement de base, Lovable, secret, configuration Cloudflare ou production ; aucune dépense, suppression, fusion ou publication.

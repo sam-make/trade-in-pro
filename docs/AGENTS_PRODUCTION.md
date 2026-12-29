@@ -332,3 +332,13 @@ Risque sécurité historique à rouvrir dès que Supabase est accessible : Advis
 | Fusion / déploiement public | NO-GO | Aucun GO collectif ni accord explicite. |
 
 **Décision : NO-GO maintenu.** Avant toute restauration, établir l'éligibilité Free, la taille/usage et l'absence de dépassement ou restriction. Après remise en service seulement : refaire Advisor, GRANT, RLS/JWT, Auth, delta de données, sauvegarde/rollback et tests métier. Aucun changement de base, Lovable, secret, configuration Cloudflare ou production ; aucune dépense, suppression, fusion ou publication.
+
+
+### Complément CI du 29 décembre 2026
+
+| Workflow | Résultat | Preuve |
+| --- | --- | --- |
+| Agents Codex — contrat/gardes | SUCCESS | [Run 52550167462](https://github.com/sam-make/trade-in-pro/actions/runs/52550167462). Ce workflow ne prouve pas l'exécution effective des six sous-agents spécialisés. |
+| Preview Cloudflare / Supabase | FAILURE | [Run 52550167217](https://github.com/sam-make/trade-in-pro/actions/runs/52550167217). Journal du job relu : quatre routes SSR HTTP 200, puis échec DNS `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`; Playwright PC/mobile ignoré. |
+
+Supabase Issues appelé directement le 29/12 : security, performance et health = `unavailable`, cause `project_not_active`. Ne pas interpréter `issues: []` comme un contrôle sans vulnérabilité. Auth/RLS/métier restent non validés. **NO-GO maintenu.**

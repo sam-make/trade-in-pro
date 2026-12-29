@@ -540,3 +540,10 @@ Sources officielles consultées le 26/12 :
 - Journal Preview relu : `/`, `/connexion`, `/mot-de-passe-oublie`, `/reset-password` répondent HTTP 200 ; l'étape suivante échoue sur `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`. Les étapes Playwright PC/mobile sont ignorées. L'HTTP 200 ne valide pas l'authentification.
 - Supabase Issues appelé directement le 29/12 : checks security, performance et health = `unavailable`, raison `project_not_active`; `issues: []` ne vaut pas PASS.
 - Aucun correctif applicatif sûr justifié : la cible reste inactive et le smoke échoue sur résolution DNS. Aucun changement de code applicatif, base, Lovable, secret, configuration Cloudflare ou production. **NO-GO maintenu.**
+
+
+### Vérification finale après le dernier commit — 29/12/2026
+- HEAD de suivi : commit GO/NO-GO `d52f4f823a492960c753e750b5ed2287f2313983`; les deux fichiers ont été relus après écriture.
+- Agents [52550325956](https://github.com/sam-make/trade-in-pro/actions/runs/52550325956) SUCCESS (contrat CI/gardes uniquement).
+- Preview [52550326277](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277) FAILURE ; job [162590662303](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277) : les quatre routes SSR répondent HTTP 200, puis erreur DNS Supabase `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`. Playwright PC/mobile n'est pas exécuté après cet échec.
+- Résultat inchangé : Supabase INACTIVE, Auth bloquée, Advisor indisponible, RLS/JWT et métier non validés. NO-GO.

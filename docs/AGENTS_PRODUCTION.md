@@ -352,3 +352,20 @@ Supabase Issues appelé directement le 29/12 : security, performance et health =
 | Preview | FAILURE | [Run 52550326277](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277). Journal relu : quatre routes SSR HTTP 200, puis erreur DNS `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`; Playwright ignoré. |
 
 **NO-GO maintenu.** Le workflow Agents ne prouve pas l'exécution des six sous-agents Codex ; l'HTTP 200 ne valide pas Auth. Aucun changement applicatif ni ressource externe.
+
+
+## Vérification GO/NO-GO — 30 décembre 2026
+
+| Contrôle | Résultat du 30/12 | Preuve / réserve |
+|---|---|---|
+| Supabase cible | **INACTIVE** | Management API ; région eu-west-3, PostgreSQL 17.12. |
+| Security / performance / health | **UNAVAILABLE** | Supabase Issues retourne `project_not_active` pour les trois catégories ; liste vide non assimilable à PASS. |
+| Auth réelle | **NO-GO** | Aucun login réel ; cible inactive. |
+| RLS/JWT multi-boutiques | **NON VÉRIFIÉ** | SQL/Advisor indisponibles ; tests JWT impossibles. |
+| Delta Lovable → cible / sauvegarde / rollback | **NON VÉRIFIÉ** | Aucun accès en lecture exploitable à la cible inactive ; source Lovable non touchée. |
+| Smoke Preview | **FAIL** | [Run 52550326277](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277), job [162590662303](https://github.com/sam-make/trade-in-pro/actions/runs/52550326277) : 4 routes SSR HTTP 200 puis échec DNS Supabase ; Playwright ignoré. |
+| Agents CI | **SUCCESS — portée limitée** | [Run 52550325956](https://github.com/sam-make/trade-in-pro/actions/runs/52550325956) : contrat/gardes CI, pas preuve d'exécution des six sous-agents. |
+| Cloudflare | **Inspection seule** | Preview activée, workers.dev public désactivé ; aucun changement. |
+| Fusion / publication publique | **INTERDITES** | PR #1 reste ouverte en brouillon ; aucun accord explicite de bascule. |
+
+**Décision : NO-GO maintenu.** Aucun correctif applicatif sûr n'est justifié par les preuves actuelles. Aucun changement Lovable, SQL, secret, binding, route, ressource, restauration ou dépense. Prochaine étape : établir taille/usage et éligibilité Free de la base inactive sans la réactiver ; ensuite seulement relancer les contrôles sécurité, Auth/RLS et métier.

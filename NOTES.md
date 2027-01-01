@@ -575,3 +575,40 @@ Sources officielles consultées le 26/12 :
 ### Complément CI post-documentation — 01/01/2027
 
 Après les commits documentaires `db0fa91d7c5e4b42c9626a7fe89fa26e2fcc6801` et `223d378c0285b8f397c66cbd27c7af9d9c3b4c40`, GitHub Actions a bien été déclenché : Agents [53154524099](https://github.com/sam-make/trade-in-pro/actions/runs/53154524099) SUCCESS ; Preview [53154524066](https://github.com/sam-make/trade-in-pro/actions/runs/53154524066) FAILURE. Jobs relus : Agents = vérification du contrat/gardes uniquement ; Preview job [164601018945](https://github.com/sam-make/trade-in-pro/actions/runs/53154524066) = quatre routes SSR HTTP 200 puis `curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co`; Playwright PC/mobile ignoré. Ce nouveau run confirme le blocage de connectivité déjà observé ; il ne valide pas Auth. Aucun correctif applicatif sûr justifié.
+
+
+## 2027-01-01 — baseline reconstruite depuis les sources GitHub (19:44 Europe/Paris)
+
+### Périmètre relu
+- Relecture directe sur migration-cloudflare de AGENTS.md, NOTES.md et docs/AGENTS_PRODUCTION.md.
+- Relecture des tickets ouverts #2 à #7, de la PR #1, de ses commentaires et de ses revues (aucune review formelle ni thread inline retourné).
+- PR #1 : ouverte, draft, non fusionnée, mergeable=false, head 258728cac0e9bfb1b485e78ebfb11bf48f3c9f79, base 54b3a729d25e8766c5b855bf67482cc1ebd915ad.
+- Comparaison de ce head avec le commit observé sur main (7f9cbb17f48b895625ee4969d4d922fe0dcd4081) : branches divergentes ; 7 commits présents sur main et absents de la PR, 212 commits présents sur la PR et absents de main. Ne pas rebase/merger automatiquement ; évaluer le diff et les conflits avec une procédure séparée.
+
+### CI réellement rattachée au head de PR
+- Événement push pour 258728c : Agents [53154577460](https://github.com/sam-make/trade-in-pro/actions/runs/53154577460) SUCCESS ; Preview [53154577376](https://github.com/sam-make/trade-in-pro/actions/runs/53154577376) FAILURE.
+- Aucun run pull_request retourné pour ce SHA.
+- Job Preview [164601189715](https://github.com/sam-make/trade-in-pro/actions/runs/53154577376) relu : quatre routes SSR HTTP 200, puis curl: (6) Could not resolve host: xuvaihwygkcwriqfnkbg.supabase.co ; Playwright PC/mobile ignoré. Le succès Agents ne valide que le contrat/garde CI et ne prouve pas l'exécution des six sous-agents.
+
+### Supabase et Cloudflare
+- Management API : destination xuvaihwygkcwriqfnkbg = INACTIVE, région eu-west-3, PostgreSQL 17.12. Organisation au plan Free ; trois projets listés, tous INACTIVE.
+- Supabase Issues : sécurité, performance et santé = unavailable avec cause project_not_active. Ce résultat n'est pas un audit PASS. SQL, Auth et Advisor ne sont pas exécutables tant que le projet reste inactif.
+- Aucune restauration : taille et usage DB actuels non établis, donc éligibilité et coût nul non démontrés. Ne pas déclencher restore sur la seule base des quotas publics.
+- Diagramme du Worker Cloudflare trade-in-pro consulté en lecture seule. Aucune configuration, binding, route, secret, version ou déploiement modifié.
+
+### Revue statique du chemin Auth / estimation
+- requireSupabaseAuth exige un Bearer JWT, valide les claims côté serveur avec la clé publishable et construit le client utilisateur ; requireBusinessAccess appelle business_access_allowed via ce client utilisateur. C'est un constat de code, pas un test Auth/RLS réel.
+- saveEstimation lit profil, modèle, prix boutique et règles via le client utilisateur (RLS), puis écrit l'estimation et ses lignes via supabaseAdmin (bypass RLS). Le périmètre shop_id est dérivé du profil lu sous JWT, mais ce chemin privilégié doit être couvert par des tests négatifs multi-boutiques avant GO. Aucun défaut exploitable n'est démontré par la seule lecture statique ; aucun correctif applicatif n'a été appliqué.
+- ensureWorkspaceFor interdit le provisioning avec client utilisateur lorsque la clé admin est absente ; un espace existant peut être lu sous RLS. Le parcours réel reste non testé.
+- Historique Git : les anciens fichiers d'environnement ont été retirés de la branche, mais leur présence passée dans l'historique est documentée. Vérifier/faire tourner les credentials concernés par le canal propriétaire approprié ; ne jamais copier leur valeur dans GitHub, les issues ou le chat. Aucun secret n'a été affiché ni modifié.
+
+### GO/NO-GO reconstruit
+- Auth réelle : BLOQUÉE / NON VÉRIFIÉE.
+- RLS/JWT et fonctions SECURITY DEFINER : NON VÉRIFIÉS actuellement ; alertes historiques du 20/11 à recontrôler dès réactivation.
+- Delta Lovable → cible, gel final, sauvegarde et rollback : NON VÉRIFIÉS. Le snapshot initial documenté (24 tables / 538 lignes / 17 comptes) ne prouve pas le delta final.
+- Parcours métier et mobile authentifiés : NON VÉRIFIÉS ; les étapes Playwright du smoke sont ignorées après le blocage DNS.
+- CI Agents : PASS limité au contrat ; CI Preview : FAIL.
+- PR #1 : draft, non fusionnée, mergeable=false. Aucun GO global.
+
+### Décision et garde-fous
+NO-GO maintenu. Aucun correctif applicatif sûr justifié par les preuves ; aucun changement sur Lovable, aucune requête d'écriture SQL, aucune restauration, suppression, dépense, modification de secret ou configuration Cloudflare, fusion ou déploiement. Prochaine action : établir par les moyens de facturation/usage non destructifs la taille DB et l'éligibilité Free ; si coût nul non prouvé, ne pas restaurer. Après remise en service seulement : refaire Advisor, GRANT/RLS/JWT, Auth contrôlée, delta final, sauvegarde/rollback et tests métier.

@@ -369,3 +369,23 @@ Supabase Issues appelé directement le 29/12 : security, performance et health =
 | Fusion / publication publique | **INTERDITES** | PR #1 reste ouverte en brouillon ; aucun accord explicite de bascule. |
 
 **Décision : NO-GO maintenu.** Aucun correctif applicatif sûr n'est justifié par les preuves actuelles. Aucun changement Lovable, SQL, secret, binding, route, ressource, restauration ou dépense. Prochaine étape : établir taille/usage et éligibilité Free de la base inactive sans la réactiver ; ensuite seulement relancer les contrôles sécurité, Auth/RLS et métier.
+
+
+## GO/NO-GO — contrôle du 1er janvier 2027
+
+| Critère | Verdict | Preuve / réserve |
+|---|---|---|
+| Gouvernance | PASSÉ / NO-GO | Trois documents relus sur `migration-cloudflare`; tickets #2 à #7 consultés ; PR #1 ouverte, brouillon, non fusionnée. |
+| CI au HEAD documentaire | NON VÉRIFIÉ | Aucun run `push` ni `pull_request` retourné pour le SHA suivi `d52f4f823a492960c753e750b5ed2287f2313983`. Dernières preuves historiques : Agents 52550325956 SUCCESS (contrat/gardes uniquement), Preview 52550326277 FAILURE. |
+| Smoke Preview | FAIL HISTORIQUE | Job 162590662303 : quatre routes SSR HTTP 200, puis erreur DNS Supabase ; Playwright PC/mobile ignoré. |
+| Supabase cible | NO-GO / INACTIVE | Management API du 01/01 : PostgreSQL 17.12, région eu-west-3. |
+| Security / performance / health | UNAVAILABLE | Supabase Issues du 01/01 retourne `project_not_active` pour les trois catégories ; liste vide non assimilable à PASS. |
+| Restauration Free / coût | NON ÉTABLI | Documentation du 01/01 : reprise Free possible si DB ≤1 GB ; quota d'usage DB Free 500 MB ; pause sans compute facturé. Taille/usage réel inconnus ; aucune restauration déclenchée. |
+| Cloudflare Worker | INSPECTÉ EN LECTURE SEULE | Diagramme API du 01/01 à 14:51 UTC ; Preview activée, workers.dev désactivé. Aucun changement. Ne prouve ni Auth ni RLS. |
+| Auth réelle | BLOQUÉE | Cible inactive ; aucun login/reset réel. |
+| RLS/JWT | NON VÉRIFIÉ | SQL/Advisor indisponibles ; tests d'isolation impossibles. |
+| Delta Lovable → cible / sauvegarde / rollback | NON VÉRIFIÉ | Aucun delta final ni test de restauration vérifié ; Lovable non consulté/modifié. |
+| Tests métier authentifiés/mobile | NON VÉRIFIÉS | Aucun parcours réel authentifié exécuté. |
+| Fusion / déploiement public | NO-GO | PR #1 non fusionnée ; aucun accord explicite de bascule. |
+
+**Décision : NO-GO maintenu.** Aucun correctif applicatif sûr justifié par les contrôles du 01/01. Aucun changement Lovable, SQL, secret, binding, route, ressource, restauration ou dépense. Prochaine étape : établir taille/usage et éligibilité Free sans réactiver la base ; ensuite seulement refaire Advisor, GRANT/RLS/JWT, Auth, delta de données, sauvegarde/rollback et tests métier.

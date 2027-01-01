@@ -389,3 +389,13 @@ Supabase Issues appelé directement le 29/12 : security, performance et health =
 | Fusion / déploiement public | NO-GO | PR #1 non fusionnée ; aucun accord explicite de bascule. |
 
 **Décision : NO-GO maintenu.** Aucun correctif applicatif sûr justifié par les contrôles du 01/01. Aucun changement Lovable, SQL, secret, binding, route, ressource, restauration ou dépense. Prochaine étape : établir taille/usage et éligibilité Free sans réactiver la base ; ensuite seulement refaire Advisor, GRANT/RLS/JWT, Auth, delta de données, sauvegarde/rollback et tests métier.
+
+
+### Complément CI post-documentation — 01/01/2027
+
+| Workflow | Résultat | Preuve |
+|---|---|---|
+| Agents — contrat/gardes | SUCCESS | [Run 53154524099](https://github.com/sam-make/trade-in-pro/actions/runs/53154524099), job 164601019150. Ne prouve pas l'exécution des six sous-agents. |
+| Preview Cloudflare / Supabase | FAILURE | [Run 53154524066](https://github.com/sam-make/trade-in-pro/actions/runs/53154524066), job 164601018945 : quatre routes SSR HTTP 200 puis erreur DNS Supabase ; Playwright PC/mobile ignoré. |
+
+**NO-GO maintenu.** La nouvelle CI confirme le blocage de résolution vers la cible inactive ; aucun correctif applicatif sûr n'est justifié. Auth, RLS/JWT, delta de données et tests métier restent non validés.

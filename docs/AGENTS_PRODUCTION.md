@@ -399,3 +399,41 @@ Supabase Issues appelé directement le 29/12 : security, performance et health =
 | Preview Cloudflare / Supabase | FAILURE | [Run 53154524066](https://github.com/sam-make/trade-in-pro/actions/runs/53154524066), job 164601018945 : quatre routes SSR HTTP 200 puis erreur DNS Supabase ; Playwright PC/mobile ignoré. |
 
 **NO-GO maintenu.** La nouvelle CI confirme le blocage de résolution vers la cible inactive ; aucun correctif applicatif sûr n'est justifié. Auth, RLS/JWT, delta de données et tests métier restent non validés.
+
+
+## Reprise complète — GO/NO-GO reconstruit au 01/01/2027 (19:44 Europe/Paris)
+
+### État GitHub et divergence
+- Documents relus : AGENTS.md, NOTES.md, ce document ; tickets #2 à #7 et PR #1 relus. PR #1 est ouverte, draft, non fusionnée, mergeable=false, head 258728cac0e9bfb1b485e78ebfb11bf48f3c9f79, base 54b3a729d25e8766c5b855bf67482cc1ebd915ad.
+- Comparaison avec le commit observé sur main 7f9cbb17f48b895625ee4969d4d922fe0dcd4081 : branches divergentes ; main a 7 commits absents de la PR, la PR a 212 commits absents de main. Aucune fusion/rebase automatique. La valeur mergeable=false reste un blocage de revue/intégration.
+- CI push du head : Agents [53154577460](https://github.com/sam-make/trade-in-pro/actions/runs/53154577460) SUCCESS (contrat/gardes uniquement) ; Preview [53154577376](https://github.com/sam-make/trade-in-pro/actions/runs/53154577376) FAILURE. Aucun run pull_request retourné pour ce SHA. Job [164601189715](https://github.com/sam-make/trade-in-pro/actions/runs/53154577376) : quatre routes SSR HTTP 200, échec DNS Supabase, Playwright ignoré.
+
+### Revue statique
+- Auth middleware : Bearer JWT requis ; claims validés côté serveur ; business_access_allowed appelé via client utilisateur. Statique seulement, aucun login réel.
+- Estimation : lectures via client utilisateur/RLS, écritures via client service-role. Le shop_id est dérivé du profil lu sous JWT ; ce chemin privilégié doit être testé avec deux boutiques et tentatives croisées avant validation. Aucun défaut démontré statiquement, aucune correction appliquée.
+- Les anciens fichiers d'environnement retirés de la branche restent dans l'historique Git antérieur selon NOTES. Revue/rotation des credentials concernés à faire via le propriétaire ; aucune valeur n'est reproduite ici.
+
+### Statut des cinq relectures obligatoires
+| Axe | Verdict | Preuve / réserve |
+|---|---|---|
+| Sécurité | NON VÉRIFIÉ | Supabase inactive ; Advisor indisponible ; tests JWT croisés et revue des GRANT SECURITY DEFINER à reprendre. |
+| Qualité | PARTIEL | Succès Agents = contrôle du contrat ; pas de preuve complète de lint/types/build sur le head dans cette exécution. |
+| Tests | NON VÉRIFIÉ | Smoke Preview échoue avant Playwright ; pas de parcours Auth/métier réel. |
+| Base de données | NON VÉRIFIÉ | Snapshot initial documenté, mais pas de delta final ni sauvegarde/restore testée. |
+| Réparateur / UX | NON VÉRIFIÉ | Aucun navigateur authentifié PC/mobile exécuté ; Playwright ignoré. |
+
+### Tableau GO/NO-GO
+| Critère | État |
+|---|---|
+| Auth réelle, récupération et comptes existants | BLOQUÉ / NON VÉRIFIÉ |
+| RLS/JWT, fonctions SECURITY DEFINER, privilèges | NON VÉRIFIÉ ; Advisor indisponible |
+| Delta Lovable → cible, gel et idempotence | NON VÉRIFIÉ |
+| Sauvegarde et rollback testés | NON VÉRIFIÉ |
+| Devis, clients, réparations, factures, REP/FA | NON VÉRIFIÉ de bout en bout |
+| Tests navigateur PC/mobile authentifiés | NON VÉRIFIÉ |
+| CI Agents | PASS limité au contrat/gardes |
+| CI Preview | FAIL — DNS Supabase |
+| PR #1 / intégration | DRAFT, mergeable=false, non fusionnée |
+| Approbation de bascule | NON ACQUISE |
+
+Décision : NO-GO. Supabase Management API confirme xuvaihwygkcwriqfnkbg INACTIVE ; security/performance/health sont unavailable (project_not_active). Taille/usage DB non établis, donc restauration gratuite non démontrée. Aucune restauration, SQL d'écriture, intervention Lovable, dépense, suppression, modification de secret/configuration Cloudflare, fusion ou publication. Prochaine étape : établir taille/usage/éligibilité Free par lecture de facturation non destructive ; ne restaurer que si coût nul démontré. Après activation, exécuter les cinq relectures et les six agents Codex dans une session Codex réelle ; ne jamais présenter leur exécution comme faite sans rapports.
